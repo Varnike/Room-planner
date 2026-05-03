@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 
 from app.db import Base, engine
-from app.routers import auth, optimizer, reservations, rooms
+from app.routers import auth, equipment, optimizer, reservations, rooms
 
 Base.metadata.create_all(bind=engine)
 
@@ -13,6 +13,7 @@ app = FastAPI(
 
 app.include_router(auth.router)
 app.include_router(rooms.router)
+app.include_router(equipment.router)
 app.include_router(reservations.router)
 app.include_router(optimizer.router)
 

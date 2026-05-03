@@ -28,11 +28,34 @@ class LoginRequest(BaseModel):
     password: str
 
 
-class EquipmentRead(BaseModel):
+class EquipmentBase(BaseModel):
+    name: str = Field(min_length=2, max_length=80)
+
+    @field_validator("name")
+    @classmethod
+    def normalize_name(cls, value: str) -> str:
+        return value.strip().lower()
+
+
+class EquipmentCreate(EquipmentBase):
+    pass
+
+
+class EquipmentUpdate(BaseModel):
+    name: str | None = Field(default=None, min_length=2, max_length=80)
+
+    @field_validator("name")
+    @classmethod
+    def normalize_name(cls, value: str | None) -> str | None:
+        if value is None:
+            return value
+        return value.strip().lower()
+
+
+class EquipmentRead(EquipmentBase):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
-    name: str
 
 
 class RoomBase(BaseModel):
