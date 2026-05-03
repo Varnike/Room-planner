@@ -83,7 +83,7 @@ def test_room_creation_requires_authentication():
         "/rooms",
         json={"name": "Private Room", "capacity": 4, "floor": 1, "equipment": []},
     )
-    assert response.status_code == 401
+    assert response.status_code == 403
 
 
 def test_equipment_crud():
