@@ -27,4 +27,17 @@ def suggest_room(
         required_equipment=payload.required_equipment,
         limit=payload.limit,
     )
-    return SuggestResponse(suggestions=suggestions)
+
+    return SuggestResponse(
+        suggestions=[
+            {
+                "room_id": item.room_id,
+                "room_name": item.room_name,
+                "start_at": item.start_at,
+                "end_at": item.end_at,
+                "score": item.score,
+                "reasons": item.reasons,
+            }
+            for item in suggestions
+        ]
+    )
