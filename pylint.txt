@@ -1,0 +1,9 @@
+************* Module app.services.scheduler
+app/services/scheduler.py:37:21: E1102: func.count is not callable (not-callable)
+app/services/scheduler.py:45:0: R0914: Too many local variables (22/20) (too-many-locals)
+************* Module app.routers.reservations
+app/routers/reservations.py:13:0: C0301: Line too long (131/120) (line-too-long)
+
+-----------------------------------
+Your code has been rated at 9.84/10
+
